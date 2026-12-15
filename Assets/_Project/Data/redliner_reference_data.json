@@ -1,0 +1,1079 @@
+{
+  "boss/combo.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "combo",
+    "clip": "combo",
+    "weight": 2.0,
+    "min_phase": 2,
+    "min_range": 0.0,
+    "max_range": 3.4,
+    "hit_times": [
+      0.45,
+      0.9,
+      1.8
+    ],
+    "active": 0.2,
+    "recover": 0.9,
+    "turn_until": 0.35,
+    "damage": 18.0,
+    "damage_multipliers": [
+      1.0,
+      1.0,
+      1.8
+    ],
+    "knockback": 6.0,
+    "hit_offset": [
+      0.0,
+      1.1,
+      -1.6
+    ],
+    "hit_radius": 1.9,
+    "telegraph": 1,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -1.6
+    ],
+    "telegraph_radius": 1.9
+  },
+  "boss/frost_bolt.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "frost_bolt",
+    "clip": "cast_frost",
+    "weight": 2.6,
+    "min_phase": 1,
+    "min_range": 5.0,
+    "max_range": 22.0,
+    "hit_times": [
+      0.65
+    ],
+    "active": 0.2,
+    "recover": 0.75,
+    "turn_until": 0.55,
+    "damage": 22.0,
+    "knockback": 6.0,
+    "telegraph": 2,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "telegraph_length": 18.0,
+    "telegraph_width": 1.4,
+    "projectile_count": 1,
+    "projectile_speed": 20.0,
+    "projectile_radius": 0.38,
+    "projectile_color": [
+      0.45,
+      0.92,
+      1.0,
+      1.0
+    ],
+    "melee_enabled": false
+  },
+  "boss/frost_fan.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "frost_fan",
+    "clip": "cast_frost",
+    "weight": 2.8,
+    "min_phase": 2,
+    "min_range": 3.5,
+    "max_range": 18.0,
+    "hit_times": [
+      0.65
+    ],
+    "active": 0.25,
+    "recover": 0.9,
+    "turn_until": 0.55,
+    "damage": 16.0,
+    "knockback": 5.0,
+    "telegraph": 2,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "telegraph_length": 14.0,
+    "telegraph_width": 4.6,
+    "projectile_count": 5,
+    "projectile_speed": 15.0,
+    "projectile_spread_deg": 42.0,
+    "projectile_radius": 0.34,
+    "projectile_color": [
+      0.5,
+      0.95,
+      1.0,
+      1.0
+    ],
+    "melee_enabled": false
+  },
+  "boss/jump_slam.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "jump_slam",
+    "clip": "jump_slam",
+    "weight": 2.0,
+    "min_phase": 2,
+    "min_range": 5.0,
+    "max_range": 14.0,
+    "hit_times": [
+      0.0
+    ],
+    "active": 0.35,
+    "recover": 1.0,
+    "turn_until": 0.5,
+    "damage": 35.0,
+    "knockback": 11.0,
+    "hit_offset": [
+      0.0,
+      0.6,
+      0.0
+    ],
+    "hit_radius": 5.0,
+    "telegraph": 1,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "telegraph_radius": 5.0,
+    "launch_time": 0.5,
+    "launch_velocity": 4.5,
+    "max_jump_distance": 9.0
+  },
+  "boss/lunge.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "lunge",
+    "clip": "lunge",
+    "weight": 3.0,
+    "min_phase": 1,
+    "min_range": 4.0,
+    "max_range": 12.0,
+    "hit_times": [
+      0.85
+    ],
+    "active": 0.5,
+    "recover": 0.9,
+    "turn_until": 0.6,
+    "damage": 35.0,
+    "knockback": 10.0,
+    "hit_offset": [
+      0.0,
+      1.1,
+      -1.8
+    ],
+    "hit_box_size": [
+      2.2,
+      2.2,
+      3.0
+    ],
+    "telegraph": 2,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "telegraph_length": 8.0,
+    "telegraph_width": 2.4,
+    "dash_speed": 14.0
+  },
+  "boss/profiles/frost_warden.tres": {
+    "script": "res://scripts/enemy/boss_profile.gd",
+    "id": "frost_warden",
+    "display_name": "Băng Vệ",
+    "max_health": 380.0,
+    "model_scale": 1.65,
+    "chase_speed": 3.0,
+    "enraged_speed_multiplier": 1.35,
+    "enrage_fraction": 0.5,
+    "body_color": [
+      0.12,
+      0.24,
+      0.38,
+      1.0
+    ],
+    "joint_color": [
+      0.34,
+      0.78,
+      0.96,
+      1.0
+    ],
+    "eye_color": [
+      0.45,
+      0.96,
+      1.0,
+      1.0
+    ],
+    "glow_color": [
+      0.32,
+      0.88,
+      1.0,
+      1.0
+    ],
+    "preferred_theme": "res://data/world/frost_sanctum.tres",
+    "model_scene": "res://assets/characters/boss_frost.glb",
+    "override_colors": false,
+    "attacks": "Array[Resource]([ExtResource(\"4_sweep\"), ExtResource(\"5_lunge\"), ExtResource(\"6_bolt\"), ExtResource(\"7_fan\")])"
+  },
+  "boss/profiles/iron_warden.tres": {
+    "script": "res://scripts/enemy/boss_profile.gd",
+    "id": "iron_warden",
+    "display_name": "Thiết Khôi",
+    "max_health": 300.0,
+    "model_scale": 1.6,
+    "chase_speed": 3.2,
+    "enraged_speed_multiplier": 1.4,
+    "enrage_fraction": 0.5,
+    "glow_color": [
+      1.0,
+      0.18,
+      0.08,
+      1.0
+    ],
+    "preferred_theme": "res://data/world/twilight_ruins.tres",
+    "override_colors": false,
+    "attacks": "Array[Resource]([ExtResource(\"3_slam\"), ExtResource(\"4_sweep\"), ExtResource(\"5_lunge\"), ExtResource(\"6_combo\"), ExtResource(\"7_jump\")])"
+  },
+  "boss/profiles/sky_sovereign.tres": {
+    "script": "res://scripts/enemy/boss_profile.gd",
+    "id": "sky_sovereign",
+    "display_name": "Thiên Khôi",
+    "max_health": 450.0,
+    "model_scale": 1.7,
+    "chase_speed": 3.5,
+    "enraged_speed_multiplier": 1.45,
+    "enrage_fraction": 0.5,
+    "body_color": [
+      0.78,
+      0.81,
+      0.86,
+      1.0
+    ],
+    "joint_color": [
+      0.86,
+      0.66,
+      0.22,
+      1.0
+    ],
+    "eye_color": [
+      1.0,
+      0.78,
+      0.18,
+      1.0
+    ],
+    "glow_color": [
+      1.0,
+      0.72,
+      0.22,
+      1.0
+    ],
+    "preferred_theme": "res://data/world/ember_citadel.tres",
+    "model_scene": "res://assets/characters/boss_sky.glb",
+    "override_colors": false,
+    "attacks": "Array[Resource]([ExtResource(\"4_slam\"), ExtResource(\"5_combo\"), ExtResource(\"6_jump\"), ExtResource(\"7_dive\"), ExtResource(\"8_barrage\")])"
+  },
+  "boss/sky_barrage.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "sky_barrage",
+    "clip": "sky_hover",
+    "weight": 2.6,
+    "min_phase": 1,
+    "min_range": 4.0,
+    "max_range": 22.0,
+    "hit_times": [
+      0.7,
+      1.3
+    ],
+    "active": 0.2,
+    "recover": 0.95,
+    "turn_until": 0.6,
+    "damage": 15.0,
+    "knockback": 5.0,
+    "telegraph": 0,
+    "projectile_count": 6,
+    "projectile_speed": 16.5,
+    "projectile_spread_deg": 50.0,
+    "projectile_radius": 0.32,
+    "projectile_color": [
+      1.0,
+      0.7,
+      0.25,
+      1.0
+    ],
+    "melee_enabled": false,
+    "hover_height": 3.8
+  },
+  "boss/sky_dive.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "sky_dive",
+    "clip": "sky_dive",
+    "weight": 2.4,
+    "min_phase": 1,
+    "min_range": 4.5,
+    "max_range": 16.0,
+    "hit_times": [
+      0.0
+    ],
+    "active": 0.35,
+    "recover": 1.0,
+    "turn_until": 0.45,
+    "damage": 34.0,
+    "knockback": 12.0,
+    "hit_offset": [
+      0.0,
+      0.6,
+      0.0
+    ],
+    "hit_radius": 5.5,
+    "telegraph": 1,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "telegraph_radius": 5.5,
+    "launch_time": 0.45,
+    "launch_velocity": 7.5,
+    "max_jump_distance": 13.0
+  },
+  "boss/slam.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "slam",
+    "clip": "slam",
+    "weight": 3.0,
+    "min_phase": 1,
+    "min_range": 0.0,
+    "max_range": 3.6,
+    "hit_times": [
+      1.0
+    ],
+    "active": 0.25,
+    "recover": 0.8,
+    "turn_until": 0.65,
+    "damage": 30.0,
+    "knockback": 8.0,
+    "hit_offset": [
+      0.0,
+      0.8,
+      -2.0
+    ],
+    "hit_radius": 2.6,
+    "telegraph": 1,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -2.0
+    ],
+    "telegraph_radius": 2.6
+  },
+  "boss/sweep.tres": {
+    "script": "res://scripts/enemy/boss_attack.gd",
+    "id": "sweep",
+    "clip": "sweep",
+    "weight": 2.5,
+    "min_phase": 1,
+    "min_range": 0.0,
+    "max_range": 3.6,
+    "hit_times": [
+      0.8
+    ],
+    "active": 0.3,
+    "recover": 0.75,
+    "turn_until": 0.55,
+    "damage": 28.0,
+    "knockback": 9.0,
+    "hit_offset": [
+      0.0,
+      1.0,
+      -1.6
+    ],
+    "hit_box_size": [
+      5.6,
+      2.0,
+      2.8
+    ],
+    "telegraph": 2,
+    "telegraph_offset": [
+      0.0,
+      0.0,
+      -0.2
+    ],
+    "telegraph_length": 2.8,
+    "telegraph_width": 5.6
+  },
+  "challenges/flight_sustain.tres": {
+    "script": "res://scripts/spell/challenge/challenge_profile.gd",
+    "glyph_lifetime": 1.2,
+    "level3_ratio": 0.35,
+    "level2_ratio": 0.65
+  },
+  "challenges/tier1_small.tres": {
+    "script": "res://scripts/spell/challenge/challenge_profile.gd",
+    "glyph_lifetime": 1.6,
+    "level3_ratio": 0.35,
+    "level2_ratio": 0.65
+  },
+  "challenges/tier2_medium.tres": {
+    "script": "res://scripts/spell/challenge/challenge_profile.gd",
+    "glyph_lifetime": 1.3,
+    "level3_ratio": 0.35,
+    "level2_ratio": 0.65
+  },
+  "challenges/tier3_grand.tres": {
+    "script": "res://scripts/spell/challenge/challenge_profile.gd",
+    "glyph_lifetime": 1.0,
+    "level3_ratio": 0.35,
+    "level2_ratio": 0.65
+  },
+  "items/backpack.tres": {
+    "script": "res://scripts/item_data.gd",
+    "id": "backpack",
+    "display_name": "Ba lô",
+    "scene": "res://scenes/items/backpack.tscn",
+    "socket": "back",
+    "description": "Đeo sau lưng.",
+    "equip_slots": "Array[StringName]([&\"back\"])",
+    "color": [
+      0.4,
+      0.7,
+      0.4,
+      1.0
+    ]
+  },
+  "items/baton.tres": {
+    "script": "res://scripts/item_data.gd",
+    "id": "baton",
+    "display_name": "Gậy",
+    "scene": "res://scenes/items/baton.tscn",
+    "socket": "hand_right",
+    "description": "Gậy ngắn, cầm một tay. Mặc ở tay để đánh và niệm phép (phím 1-5).",
+    "equip_slots": "Array[StringName]([&\"hand_right\", &\"hand_left\"])",
+    "color": [
+      0.72,
+      0.5,
+      0.3,
+      1.0
+    ],
+    "damage": 10.0,
+    "enables_casting": true
+  },
+  "items/flashlight.tres": {
+    "script": "res://scripts/item_data.gd",
+    "id": "flashlight",
+    "display_name": "Đèn pin",
+    "scene": "res://scenes/items/flashlight.tscn",
+    "socket": "hand_right",
+    "description": "Đèn pin cầm tay.",
+    "equip_slots": "Array[StringName]([&\"hand_right\", &\"hand_left\"])",
+    "color": [
+      1.0,
+      0.85,
+      0.3,
+      1.0
+    ]
+  },
+  "items/hat.tres": {
+    "script": "res://scripts/item_data.gd",
+    "id": "hat",
+    "display_name": "Mũ",
+    "scene": "res://scenes/items/hat.tscn",
+    "socket": "head",
+    "description": "Mũ đội đầu.",
+    "equip_slots": "Array[StringName]([&\"head\"])",
+    "color": [
+      0.45,
+      0.55,
+      0.85,
+      1.0
+    ],
+    "modifiers": "Array[ExtResource(\"3_mod\")]([SubResource(\"Resource_mana_up\")])"
+  },
+  "skills/arcane_barrage.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "arcane_barrage",
+    "display_name": "Pháp Trận Xung Kích",
+    "description": "Tia sáng xuyên qua các vòng phép, sát thương mạnh theo cấp nạp.",
+    "tier": 1,
+    "sequence": "ZZXVXB",
+    "challenge": "res://data/challenges/tier1_small.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 15.0,
+    "cast_time": 0.6,
+    "level_times": [
+      1.1,
+      2.3
+    ],
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 1.05,
+    "recover_time": 0.35,
+    "cooldown": 0.6,
+    "charge_move_speed": 1.6,
+    "hit_time": 0.4,
+    "damage_levels": [
+      30,
+      70,
+      130
+    ],
+    "beam_length_levels": [
+      14,
+      20,
+      28
+    ],
+    "beam_width_levels": [
+      1.4,
+      2.2,
+      3.4
+    ],
+    "knockback_levels": [
+      6,
+      10,
+      16
+    ],
+    "color_main": [
+      0.25,
+      1.0,
+      0.7,
+      1.0
+    ],
+    "color_accent": [
+      0.9,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "color_far": [
+      1.0,
+      0.86,
+      0.5,
+      1.0
+    ]
+  },
+  "skills/arcane_barrage_grand.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "arcane_barrage_grand",
+    "display_name": "Vạn Pháp Trận",
+    "description": "Vòng phép khổng lồ mọc sau lưng, đàn vòng nhỏ (8 / 16 / 28 theo cấp) bay truy đuổi rồi bắn từng mũi tia. Không chắc trúng hết: cấp càng cao càng chuẩn. Gõ xong thì ngắm, bấm lại phím để xả.",
+    "tier": 3,
+    "effect_kind": 2,
+    "sequence": "ZXVBGCZX",
+    "challenge": "res://data/challenges/tier3_grand.tres",
+    "ready_hold": true,
+    "stamina_cost": 0.0,
+    "mana_cost": 60.0,
+    "cast_time": 0.6,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 0.6,
+    "recover_time": 0.35,
+    "cooldown": 12.0,
+    "charge_move_speed": 1.6,
+    "damage_levels": [
+      7,
+      8,
+      8
+    ],
+    "color_main": [
+      0.45,
+      0.8,
+      1.0,
+      1.0
+    ],
+    "color_accent": [
+      0.95,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "color_far": [
+      0.8,
+      0.92,
+      1.0,
+      1.0
+    ]
+  },
+  "skills/crescent_slash.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "crescent_slash",
+    "display_name": "Nguyệt Ảnh Kiếm Khí",
+    "description": "Phóng lưỡi kiếm khí bay xuyên quét mục tiêu phía trước; cấp 3 phóng 2 lưỡi chéo chữ X.",
+    "tier": 1,
+    "effect_kind": 5,
+    "sequence": "ZXC",
+    "challenge": "res://data/challenges/tier1_small.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 12.0,
+    "cast_time": 0.35,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.1,
+    "release_time": 0.45,
+    "recover_time": 0.25,
+    "cooldown": 1.8,
+    "charge_move_speed": 3.5,
+    "damage_levels": [
+      28,
+      50,
+      80
+    ],
+    "beam_length_levels": [
+      18,
+      18,
+      18
+    ],
+    "beam_width_levels": [
+      2.8,
+      3.8,
+      4.8
+    ],
+    "knockback_levels": [
+      4,
+      6,
+      9
+    ],
+    "color_main": [
+      0.45,
+      0.92,
+      1.0,
+      1.0
+    ],
+    "color_accent": [
+      0.95,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "color_far": [
+      0.75,
+      0.95,
+      1.0,
+      1.0
+    ]
+  },
+  "skills/fire_nova.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "fire_nova",
+    "display_name": "Hỏa Ngục Bùng Nổ",
+    "description": "Kích nổ cầu lửa quanh thân và đốt cháy mặt đất trong 3 giây.",
+    "tier": 2,
+    "effect_kind": 3,
+    "sequence": "BVXC",
+    "challenge": "res://data/challenges/tier2_medium.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 35.0,
+    "cast_time": 0.55,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 0.7,
+    "recover_time": 0.35,
+    "cooldown": 7.0,
+    "charge_move_speed": 1.8,
+    "damage_levels": [
+      45,
+      85,
+      140
+    ],
+    "beam_length_levels": [
+      5.5,
+      7.5,
+      9.5
+    ],
+    "knockback_levels": [
+      10,
+      14,
+      18
+    ],
+    "effect_duration_levels": [
+      3,
+      3,
+      3
+    ],
+    "color_main": [
+      1.0,
+      0.38,
+      0.1,
+      1.0
+    ],
+    "color_accent": [
+      1.0,
+      0.88,
+      0.45,
+      1.0
+    ],
+    "color_far": [
+      1.0,
+      0.2,
+      0.05,
+      1.0
+    ]
+  },
+  "skills/frost_prison.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "frost_prison",
+    "display_name": "Băng Ngục Trói Chân",
+    "description": "Dựng vòng trụ băng trồi lên quanh mục tiêu, gây sát thương và làm chậm Boss còn 65% tốc độ.",
+    "tier": 2,
+    "effect_kind": 6,
+    "sequence": "CXBVZ",
+    "challenge": "res://data/challenges/tier2_medium.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 30.0,
+    "cast_time": 0.5,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 0.65,
+    "recover_time": 0.35,
+    "cooldown": 10.0,
+    "charge_move_speed": 2.0,
+    "damage_levels": [
+      35,
+      65,
+      100
+    ],
+    "beam_length_levels": [
+      3.5,
+      4.5,
+      5.5
+    ],
+    "knockback_levels": [
+      0,
+      0,
+      0
+    ],
+    "effect_duration_levels": [
+      3,
+      4.5,
+      6
+    ],
+    "color_main": [
+      0.45,
+      0.88,
+      1.0,
+      1.0
+    ],
+    "color_accent": [
+      0.9,
+      0.98,
+      1.0,
+      1.0
+    ],
+    "color_far": [
+      0.25,
+      0.6,
+      1.0,
+      1.0
+    ]
+  },
+  "skills/spirit_siphon.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "spirit_siphon",
+    "display_name": "Trận Pháp Hồi Nguyên",
+    "description": "Đặt trận pháp cổ ngữ dưới chân: liên tục hồi Máu và Thể lực khi đứng trong vòng, đồng thời rút máu kẻ địch bên trong.",
+    "tier": 2,
+    "effect_kind": 7,
+    "sequence": "VBCZ",
+    "challenge": "res://data/challenges/tier2_medium.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 40.0,
+    "cast_time": 0.5,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 0.65,
+    "recover_time": 0.35,
+    "cooldown": 16.0,
+    "charge_move_speed": 2.2,
+    "damage_levels": [
+      4,
+      6,
+      8
+    ],
+    "beam_length_levels": [
+      4.5,
+      4.5,
+      4.5
+    ],
+    "knockback_levels": [
+      0,
+      0,
+      0
+    ],
+    "effect_duration_levels": [
+      4,
+      5,
+      6
+    ],
+    "color_main": [
+      0.35,
+      0.95,
+      0.68,
+      1.0
+    ],
+    "color_accent": [
+      1.0,
+      0.92,
+      0.55,
+      1.0
+    ],
+    "color_far": [
+      0.95,
+      0.8,
+      0.35,
+      1.0
+    ]
+  },
+  "skills/thunder_strike.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "thunder_strike",
+    "display_name": "Lôi Đình Giáng Thế",
+    "description": "Triệu hồi cột sét giáng xuống mục tiêu (kể cả khi đang bay); cấp 2/3 thêm 2/4 tia phụ. Gõ xong thì ngắm, bấm lại phím để giáng.",
+    "tier": 3,
+    "effect_kind": 4,
+    "sequence": "GCBVZX",
+    "challenge": "res://data/challenges/tier3_grand.tres",
+    "ready_hold": true,
+    "stamina_cost": 0.0,
+    "mana_cost": 50.0,
+    "cast_time": 0.6,
+    "max_hold_time": 5.0,
+    "fire_delay": 0.14,
+    "release_time": 0.7,
+    "recover_time": 0.35,
+    "cooldown": 10.0,
+    "charge_move_speed": 1.6,
+    "damage_levels": [
+      65,
+      105,
+      165
+    ],
+    "beam_length_levels": [
+      12,
+      12,
+      12
+    ],
+    "beam_width_levels": [
+      2.4,
+      3,
+      3.6
+    ],
+    "knockback_levels": [
+      6,
+      9,
+      12
+    ],
+    "color_main": [
+      0.55,
+      0.65,
+      1.0,
+      1.0
+    ],
+    "color_accent": [
+      0.92,
+      0.96,
+      1.0,
+      1.0
+    ],
+    "color_far": [
+      0.7,
+      0.4,
+      1.0,
+      1.0
+    ]
+  },
+  "skills/wind_ascend.tres": {
+    "script": "res://scripts/spell/spell_skill.gd",
+    "id": "wind_ascend",
+    "display_name": "Phong Thăng",
+    "description": "Cưỡi gió bay lên. Gõ càng nhanh bay càng lâu (12 / 16 / 20 giây). Khi bay: Q lướt, giữ Q tăng tốc, giữ Ctrl tới sàn để đáp, bấm lại phím phép để tắt.",
+    "tier": 2,
+    "effect_kind": 1,
+    "sequence": "GGBV",
+    "challenge": "res://data/challenges/tier2_medium.tres",
+    "stamina_cost": 0.0,
+    "mana_cost": 35.0,
+    "cooldown": 6.0,
+    "color_main": [
+      0.55,
+      0.85,
+      1.0,
+      1.0
+    ]
+  },
+  "world/ember_citadel.tres": {
+    "script": "res://scripts/world/arena_theme.gd",
+    "display_name": "Thành trì Tàn tro",
+    "floor_color": [
+      0.36,
+      0.31,
+      0.3,
+      1.0
+    ],
+    "stone_color": [
+      0.28,
+      0.24,
+      0.23,
+      1.0
+    ],
+    "rune_glow_color": [
+      1.0,
+      0.42,
+      0.12,
+      1.0
+    ],
+    "torch_color": [
+      1.0,
+      0.48,
+      0.16,
+      1.0
+    ],
+    "sky_top_color": [
+      0.16,
+      0.07,
+      0.08,
+      1.0
+    ],
+    "sky_horizon_color": [
+      0.52,
+      0.24,
+      0.16,
+      1.0
+    ],
+    "sun_color": [
+      1.0,
+      0.68,
+      0.45,
+      1.0
+    ],
+    "sun_energy": 1.35,
+    "fog_color": [
+      0.45,
+      0.22,
+      0.16,
+      1.0
+    ],
+    "fog_density": 0.0055,
+    "ambient_particle_color": [
+      1.0,
+      0.55,
+      0.22,
+      0.75
+    ]
+  },
+  "world/frost_sanctum.tres": {
+    "script": "res://scripts/world/arena_theme.gd",
+    "display_name": "Thánh địa Băng giá",
+    "floor_color": [
+      0.68,
+      0.78,
+      0.86,
+      1.0
+    ],
+    "stone_color": [
+      0.54,
+      0.65,
+      0.76,
+      1.0
+    ],
+    "rune_glow_color": [
+      0.4,
+      0.92,
+      1.0,
+      1.0
+    ],
+    "torch_color": [
+      0.42,
+      0.86,
+      1.0,
+      1.0
+    ],
+    "sky_top_color": [
+      0.08,
+      0.19,
+      0.34,
+      1.0
+    ],
+    "sky_horizon_color": [
+      0.54,
+      0.76,
+      0.9,
+      1.0
+    ],
+    "sun_color": [
+      0.86,
+      0.95,
+      1.0,
+      1.0
+    ],
+    "sun_energy": 1.3,
+    "fog_color": [
+      0.56,
+      0.76,
+      0.88,
+      1.0
+    ],
+    "fog_density": 0.0045,
+    "ambient_particle_color": [
+      0.85,
+      0.96,
+      1.0,
+      0.7
+    ]
+  },
+  "world/twilight_ruins.tres": {
+    "script": "res://scripts/world/arena_theme.gd",
+    "display_name": "Tàn tích Chạng vạng",
+    "floor_color": [
+      0.58,
+      0.6,
+      0.68,
+      1.0
+    ],
+    "stone_color": [
+      0.48,
+      0.5,
+      0.58,
+      1.0
+    ],
+    "rune_glow_color": [
+      0.38,
+      0.74,
+      1.0,
+      1.0
+    ],
+    "torch_color": [
+      1.0,
+      0.62,
+      0.3,
+      1.0
+    ],
+    "sky_top_color": [
+      0.1,
+      0.15,
+      0.3,
+      1.0
+    ],
+    "sky_horizon_color": [
+      0.32,
+      0.42,
+      0.6,
+      1.0
+    ],
+    "sun_color": [
+      1.0,
+      0.88,
+      0.72,
+      1.0
+    ],
+    "sun_energy": 1.25,
+    "fog_color": [
+      0.34,
+      0.44,
+      0.62,
+      1.0
+    ],
+    "fog_density": 0.004,
+    "ambient_particle_color": [
+      0.72,
+      0.84,
+      1.0,
+      0.55
+    ]
+  }
+}
