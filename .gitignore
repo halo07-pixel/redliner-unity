@@ -9,6 +9,8 @@
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
 /[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
 
 # JetBrains / VS / VS Code
 .vs/

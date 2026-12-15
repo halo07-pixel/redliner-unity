@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5491d1c99cd20644eaff86f29320aacb, type: 3}
+  m_Name: PlayerLocomotionConfig
+  m_EditorClassIdentifier: Redliner.Runtime::Redliner.Runtime.PlayerLocomotionConfigSO
+  Locomotion:
+    MoveSpeed: 6.2
+    CrouchSpeed: 3.2
+    Acceleration: 38
+    Deceleration: 48
+    AirAcceleration: 18
+    AirDeceleration: 6
+    TurnSpeedDeg: 720
+    JumpHeight: 1.65
+    Gravity: -24
+    FallGravityMultiplier: 1.75
+    JumpCutMultiplier: 0.45
+    CoyoteTime: 0.12
+    JumpBufferTime: 0.12
+    RollSpeed: 9.5
+    RollDuration: 0.44
+    RollCooldown: 0.55
+    StandingHeight: 1.85
+    CrouchHeight: 0.95
+    Flight:
+      DoubleTapSpaceWindow: 0.32
+      HoverSpeed: 15
+      HoverVerticalSpeed: 10
+      HoverAcceleration: 36
+      HoverDeceleration: 22
+      BoostSpeed: 34
+      BoostAcceleration: 72
+      AirDashSpeed: 42
+      AirDashDuration: 0.24
+      AirDashCooldown: 0.45
+      FlightTurnSpeedDeg: 600
+      MaxPitchDeg: 42
+      MaxBankDeg: 42
+  ColliderRadius: 0.34
+  StepOffset: 0.25
+  SlopeLimit: 45
+  CeilingCheckSkin: 0.04
+  WorldMask:
+    serializedVersion: 2
+    m_Bits: 64
+  FootAnkleOffset: 0.09
+  MaxStepCheckHeight: 0.32
+  MaxStepDrop: 0.3
+  MaxFootSlopeDeg: 35
+  FootIkBlendSpeed: 16
+  PelvisIkBlendSpeed: 14
+  HardLandingSpeedThreshold: 9.5
+  HardLandingImpulseGain: 0.35
+  RagdollImpulseGain: 0.55
+  RagdollAutoGetUpDelay: 1.2
+  RagdollSettleSpeedThreshold: 0.35
+  RagdollBlendDuration: 0.3
+  CrashRagdollSpeedThreshold: 20

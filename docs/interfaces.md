@@ -13,6 +13,37 @@
   - `RagdollBones` / `Debris` (Xương ragdoll và mảnh đá vỡ `Rigidbody`)
   - `Projectile` (Đạn Boss & Kiếm khí — chống xuyên bằng `Physics.SphereCast` / swept segment)
 
+## 1b. Hợp đồng Nhân vật, Bay 3D, Camera & Ragdoll (Rebuild — Giai đoạn 1)
+
+### `PlayerMovementModel` (`Redliner.Core`)
+- Tách logic thuần khỏi `MonoBehaviour` (`EditMode` test trực tiếp).
+- `Vector3 Tick(float deltaTime, in PlayerMoveInput input, bool isGrounded, bool isCeilingBlocked)`
+- Hỗ trợ 2 chế độ: **Ground** (chạy, nhảy, coyote time, jump buffer, roll, crouch) và **Flight** (`Double-tap Space` trên không):
+  - **Hover chiến đấu**: `WASD` bay lượn theo mặt phẳng camera, `Space` lên / `Ctrl`/`C` xuống.
+  - **Boost (`Shift`)**: bay tốc độ cao theo hướng nhìn 3D của camera.
+  - **Snap Air-Dash (`Q`)**: lướt tăng tốc tức thì trên không và đổi hướng gấp theo hướng input/camera.
+- `void AddImpulse(Vector3 impulse)` · `void Reset(Vector3 facingDirection)`
+- Thuộc tính bổ sung cho Feel/Camera: `bool IsFlying`, `bool IsBoosting`, `bool IsAirDashing`, `float SpeedNormalized`, `Vector2 LeanAngles` `(pitchDeg, bankDeg)`.
+- `event Action Jumped` · `event Action<float> Landed` · `event Action<Vector3> RollStarted` · `event Action RollEnded` · `event Action<bool> CeilingBlockedChanged`
+- `event Action<bool> FlightStateChanged` · `event Action<Vector3> AirDashTriggered` · `event Action<bool> BoostStateChanged`
+
+### `CameraRigController` & `GameFeel` Hooks (Rebuild — Giai đoạn 1)
+- `void AddDirectionalRecoil(Vector3 worldImpulse, float trauma)` — độ dật ngược hướng bắn + trauma shake (decay theo `unscaledDeltaTime`).
+- `void TriggerHitStop(float duration, float timeScale = 0.05f)` — an toàn khi chồng hit (`hitStopId` guard).
+- `void TriggerImpactFrame(float duration)` — chớp tương phản ngắn qua URP Volume (tôn trọng giới hạn WCAG & `ReduceFlashes`).
+
+### `ILockOnTarget` & `ILockOnProvider` (`Redliner.Core`)
+- `ILockOnTarget`: `Transform LockOnPoint { get; }`, `bool IsLockOnAvailable { get; }`, `string DisplayName { get; }`
+- `ILockOnProvider`: `ILockOnTarget CurrentLockOnTarget { get; }`
+
+### `IRagdollController` & `RagdollState` (`Redliner.Core`)
+- `enum RagdollState { Animated, Ragdoll, Settled, BlendingToGetUp }`
+- `RagdollState State { get; }`
+- `event Action<RagdollState> StateChanged`
+- `void EnterRagdoll(Vector3 worldImpulse = default)` · `bool TryStartGetUp()`
+
+---
+
 ## 2. Hợp đồng Lõi (`Scripts/Combat/` & `Scripts/Spells/`)
 
 ### `HealthComponent` / `HealthModel`

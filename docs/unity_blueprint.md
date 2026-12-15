@@ -14,18 +14,18 @@
 
 ---
 
-## 2. Chiến lược Nhân vật: "Khung Humanoid trước — Đổi Skin Asset Store sau"
-1. Cấu hình `player.fbx`, `boss.fbx`, `boss_frost.fbx` dùng **Rig → Humanoid** (`Create From This Model`). Vì `boss_sky.fbx` có thêm `Wing_L`/`Wing_R` nên giữ **Generic** (hoặc Humanoid + Transform mask riêng cho cánh).
-2. Toàn bộ animation di chuyển/chiến đấu gắn qua **Mecanim Humanoid Animator Controller** để tận dụng trực tiếp **mocap Mixamo / Asset Store** (thay cho pose viết toán tay).
-3. Trang bị (`baton`, `backpack`, `hat`, vũ khí sau này) chỉ bám vào 6 `Socket_*` Transform → khi đổi model Asset Store ở giai đoạn sau, toàn bộ combat & trang bị chạy lại ngay mà không phải sửa code.
+## 2. Chiến lược Nhân vật (Cập nhật Rebuild 2026-12-15)
+1. **Dựng mới nhân vật Humanoid chuẩn Unity** (không dùng tiếp bộ điều khiển & rig chuyển từ Godot chưa đạt feel): khung xương đầy đủ, khớp nối rõ ràng, tương thích 100% **Mecanim Humanoid Animator** / mocap Mixamo và giữ nguyên quy ước 6 xương socket (`Socket_Head`, `Socket_Back`, `Socket_HandRight`, `Socket_HandLeft`, `Socket_HipRight`, `Socket_HipLeft`) để gắn trang bị/vũ khí/vòng phép.
+2. `boss.fbx`, `boss_frost.fbx` dùng **Rig → Humanoid**; `boss_sky.fbx` giữ **Generic** (do có `Wing_L`/`Wing_R`).
+3. **Ưu tiên Game Feel trước khi làm nội dung:** Tập trung tối đa vào **Bay 3D mượt mà** (`Double-tap Space` vào bay, Hover chiến đấu `WASD`, `Shift` Boost theo hướng camera, `Q` Air-Dash đổi hướng gấp), **Camera & Độ dật** (Dynamic FOV/Pull-back, Dutch tilt, Directional Recoil, Trauma Shake, Hit-Stop, Impact Frame) trên nền **Map Greybox** (mặt phẳng grid + cột cơ bản).
+4. **Phép kế thừa (tạm bỏ RUNE để test):** Test trực tiếp `arcane_barrage` & `arcane_barrage_grand` trước (kèm phá hủy cột đá `Rigidbody`), sau đó mới mở rộng đủ 8–9 phép và gắn lại mini-game RUNE.
 
 ---
 
-## 3. Lộ trình 4 Giai đoạn trong `redliner-unity`
+## 3. Lộ trình Rebuild trong `redliner-unity`
 
 | Giai đoạn | Mục tiêu cốt lõi | Công nghệ Unity sử dụng |
 | :--- | :--- | :--- |
-| **U0 (Đã xong)** | Tạo project Unity 6 URP, chuyển `.fbx`, texture, JSON số liệu, tài liệu & git | `Unity 6 (6000.7.0f1)`, `URP 17.7`, `Cinemachine 3.1.8`, `Input System 6.7` |
-| **U1 — Nhân vật, Camera, IK & Ragdoll** | Sân đấu tròn 3D (có bậc `0.16 m`) + Player Humanoid + Mocap + **IK chân leo bậc (`TwoBoneIKConstraint`)** + **Cinemachine 3** (Orbit + TargetGroup Lock-On + Deoccluder + Impulse Shake) + Roll né co Collider + **Ragdoll `ConfigurableJoint` khớp gối/khuỷu + Get-up blend** | `com.unity.animation.rigging`, `Cinemachine 3`, `Input System`, `CharacterController` / `Rigidbody` + `ConfigurableJoint`, PlayMode Test |
-| **U2 — Combat, Khiên Parry, Phép RUNE & VFX Graph** | `Health`/`Stamina`/`Mana`/`Loadout`/`Inventory` + Mini-game RUNE (`CastChallenge`) + `SpellCaster` 8 phép + Khiên `F` (`Barrier` có cửa sổ **Parry `0.35 s`** phản đạn Boss) + **VFX Graph & Shader Graph** cho vòng phép, tia, kiếm khí, sét, băng | `VFX Graph`, `Shader Graph`, `uGUI`/`UI Toolkit`, EditMode + PlayMode NUnit Tests |
-| **U3 — Boss, Đấu trường Phá hủy (*Small Magic*) & Boss Rush** | 3 Boss (`Thiết Khôi`, `Băng Vệ`, `Thiên Khôi`) + `TrainingDummy` DPS + **Cột đá vỡ `BreakableProp` thành mảnh `Rigidbody`** + **Phép thứ 9 Hố Đen (`GravityWell`)** hút mảnh vỡ/đạn + **`BossPoise` stagger** + **3 Phản ứng Nguyên tố** + `ArenaDirector` (Boss Rush / Sandbox) + Audio Mixer | `PhysX Rigidbody`, `VFX Graph`, `AudioMixer`, `SaveSystem` |
+| **Giai đoạn 1 (Đã duyệt — Bàn giao triển khai)** | Nhân vật Humanoid chuẩn Unity + `CharacterController` 3D (Ground + Flight Hover + `Shift` Boost + `Q` Snap Air-Dash + Ragdoll) + **Cinemachine 3** (Orbit lệch vai, Lock-On, Dynamic FOV/Pull-back, Dutch bank, Directional Recoil, Trauma Shake) + Hit-Stop & Impact Frame + Trail/Ground Skim Wake + **Map Greybox** (mặt phẳng grid + cột cơ bản) | `Cinemachine 3`, `Input System`, `URP Volume`, `CharacterController`, `ConfigurableJoint`, EditMode + PlayMode NUnit |
+| **Giai đoạn 2 — Phép kế thừa (Bỏ RUNE) & Phá hủy** | `Health`/`Mana`/`Stamina` + `SpellCaster` (Direct Cast bỏ qua RUNE, giữ hook `CastChallenge`) + `arcane_barrage` & `arcane_barrage_grand` (vòng phép nổi quanh người, đạn đuổi `SphereCast`, độ dật cam, impact frame) + **Cột đá vỡ `Rigidbody` debris** | `VFX Graph` / `Shader Graph`, `PhysX Rigidbody`, `SphereCast`, NUnit Tests |
+| **Giai đoạn 3 — Mở rộng Phép, RUNE, Khiên & Boss Rush** | Hoàn thiện đủ 8–9 phép + bật lại mini-game RUNE (`CastChallenge`) + Khiên `F` (`Barrier` Parry `0.35 s`) + 3 Boss (`Thiết Khôi`, `Băng Vệ`, `Thiên Khôi`) + `BossPoise` & 3 Phản ứng Nguyên tố + Audio Mixer | `PhysX`, `VFX Graph`, `AudioMixer`, `SaveSystem` |
