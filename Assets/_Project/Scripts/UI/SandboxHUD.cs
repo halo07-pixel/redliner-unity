@@ -57,10 +57,12 @@ namespace Redliner.UI
             };
 
             string actionName = player != null ? player.CurrentActionLabel : "Ready";
+            int stanceNum = player != null ? player.CurrentStanceNumber : 1;
             string text =
                 $"<b>REDLINER — Capoeira & Magic Sandbox</b>\n" +
-                $"Move: <b>{actionName}</b>\n\n" +
-                $"WASD + Shift : Ginga Move / Sprint\n" +
+                $"Move: <b>{actionName}</b> (Stance {stanceNum}/3)\n\n" +
+                $"WASD + Shift : Ginga 8-Way Move / Sprint\n" +
+                $"C            : Switch Basic Stance (1-3)\n" +
                 $"Space        : Jump\n" +
                 $"Left Click   : Capoeira Combo + Kick Wave\n" +
                 $"Right Click  : Cast Magic Orb\n" +
@@ -69,7 +71,7 @@ namespace Redliner.UI
                 $"R            : Reset Physics Blocks\n" +
                 $"Tab / Esc    : Toggle Mouse Cursor";
 
-            GUI.Box(new Rect(16, 16, 340, 210), text, boxStyle);
+            GUI.Box(new Rect(16, 16, 360, 230), text, boxStyle);
         }
     }
 }

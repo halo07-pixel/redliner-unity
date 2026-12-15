@@ -34,8 +34,10 @@ namespace Redliner.Player
         private float comboResetTimer;
         private int currentAttackIndex;
         private int currentDodgeIndex;
+        private int currentStanceIndex;
 
-        public string CurrentActionLabel { get; private set; } = "Ginga Idle";
+        public string CurrentActionLabel { get; private set; } = "Ginga Stance 1";
+        public int CurrentStanceNumber => currentStanceIndex + 1;
 
         private static readonly int HashMoveSpeed = Animator.StringToHash("MoveSpeed");
         private static readonly int HashMoveX = Animator.StringToHash("MoveX");
@@ -46,6 +48,7 @@ namespace Redliner.Player
         private static readonly int HashDodgeTrigger = Animator.StringToHash("DodgeTrigger");
         private static readonly int HashDodgeIndex = Animator.StringToHash("DodgeIndex");
         private static readonly int HashSpellTrigger = Animator.StringToHash("SpellTrigger");
+        private static readonly int HashStanceIndex = Animator.StringToHash("StanceIndex");
 
         private static readonly string[] AttackNames =
         {
@@ -159,10 +162,15 @@ namespace Redliner.Player
             if (animator != null)
             {
                 float animSpeed = speedFactor * (isSprinting ? 1.5f : 1f);
+                Vector3 localMove = moveDir.sqrMagnitude > 0.001f
+                    ? transform.InverseTransformDirection(moveDir.normalized) * animSpeed
+                    : Vector3.zero;
+
                 animator.SetFloat(HashMoveSpeed, animSpeed, 0.1f, dt);
-                animator.SetFloat(HashMoveX, input.x, 0.1f, dt);
-                animator.SetFloat(HashMoveZ, input.y, 0.1f, dt);
+                animator.SetFloat(HashMoveX, localMove.x, 0.1f, dt);
+                animator.SetFloat(HashMoveZ, localMove.z, 0.1f, dt);
                 animator.SetBool(HashIsGrounded, grounded);
+                animator.SetInteger(HashStanceIndex, currentStanceIndex);
             }
         }
 
@@ -174,6 +182,13 @@ namespace Redliner.Player
             bool spellOrbPressed = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
             bool novaPressed = Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame;
             bool dodgePressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+            bool stancePressed = Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame;
+
+            if (stancePressed)
+            {
+                currentStanceIndex = (currentStanceIndex + 1) % 3;
+                CurrentActionLabel = $"Ginga Stance {currentStanceIndex + 1}";
+            }
 
             if (attackPressed)
             {
