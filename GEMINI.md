@@ -8,7 +8,7 @@ Trước khi phân tích, đề xuất hoặc sửa file, **bắt buộc** đọ
 1. `docs/handover.md` — tiến độ hiện tại, mục tiêu và các quyết định đã chốt.
 2. `docs/unity_blueprint.md` — bản đồ chuyển đổi từ bản mẫu Godot sang Unity 6 URP & Small Magic / Grimoire Showdown.
 3. `docs/interfaces.md` — hợp đồng C# (events, ScriptableObjects, interface giữa các module).
-4. Skill `using-unity` trong plugin Unity (đọc đúng file `references/<skill>/<skill>.md` trước khi động vào Physics, UI, URP, CLI, Pipeline hoặc Package Management).
+4. Skill `using-unity` trong plugin Unity (33 skill Unity 6 chính thức, đọc đúng `references/<skill>/<skill>.md`) và bộ 9 skill gamedev trong `.agents/skills/` (`ponytail`, `ponytail-review`, `physics-tuning`, `camera-systems`, `game-feel`, `audio-design`, `shader-programming`, `create-game-assets`, `performance-optimization`).
 
 ---
 
@@ -18,7 +18,7 @@ Mọi yêu cầu tính năng mới từ người dùng phải đi theo đúng tr
 
 ### Bước 1: Phân tích & Đề xuất (KHÔNG CODE)
 - Đọc các file liên quan trong `Assets/_Project/`.
-- Đọc skill tương ứng trong `using-unity` (`unity-cli`, `unity-pipeline`, `unity-package-management`, `fix-3d-physics-collisions`, `create-ui`, `urp-postprocessing`, `craft-game-floors`).
+- Đọc skill tương ứng trong `using-unity` (`unity-cli`, `unity-pipeline`, `unity-package-management`, `fix-3d-physics-collisions`, `create-ui`, `urp-postprocessing`, `craft-game-floors`) kết hợp `.agents/skills/` (`physics-tuning`, `camera-systems`, `game-feel`, `audio-design`, `shader-programming`, `ponytail`).
 - Trình bày phương án kỹ thuật, danh sách file dự kiến (`[NEW]`, `[MODIFY]`, `[DELETE]`) và rủi ro/thay đổi interface nếu có.
 - **Không tự ý viết code hay tạo asset khi chưa được duyệt.**
 
